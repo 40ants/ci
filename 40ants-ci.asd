@@ -20,5 +20,5 @@
   :perform (compile-op :before (o c)
                        #+ros.installing
                        (roswell:roswell '("install" "40ants/defmain")))
-  :in-order-to ((test-op (test-op 40ants-ci-test))))
+  :in-order-to ((test-op (test-op "40ants-ci-tests"))))
 

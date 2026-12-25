@@ -3,9 +3,7 @@
   (:shadow #:step)
   (:import-from #:40ants-ci/github)
   (:import-from #:40ants-ci/utils
-                #:to-env-alist
-                #:alistp
-                #:plistp)
+                #:to-env-alist)
   (:import-from #:serapeum
                 #:soft-alist-of)
   (:export #:step
@@ -39,7 +37,7 @@
     (when env
       (setf (getf initargs :env)
             (to-env-alist env)))
-    
+
     (apply #'call-next-method
            step
            initargs)))
@@ -62,10 +60,10 @@
      `(("id" . ,(step-id step))))
 
    (call-next-method)
-   
+
    (when (env step)
      `(("env" . ,(make-env step))))
-   
+
    (when (step-if step)
      `(("if" . ,(step-if step))))))
 
@@ -77,11 +75,11 @@
     (list
      (let ((head (car step-or-step-definition))
            (args (cdr step-or-step-definition)))
-       
+
        (unless (symbolp head)
          (error "~A is not a correct step definition."
                 step-or-step-definition))
-       
+
        (if (fboundp head)
            (apply head args)
            (apply #'make-instance head args))))))

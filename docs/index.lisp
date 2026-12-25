@@ -2,7 +2,6 @@
   (:use #:cl)
   (:import-from #:40ants-doc
                 #:defsection
-                #:reader
                 #:section
                 #:defsection-copy)
   (:import-from #:docs-config
@@ -174,6 +173,35 @@ Here you can see, a few steps in the job:
 
 Another interesting thing is that this workflow automatically uses `ubuntu-latest` OS,
 `Quicklisp` and `sbcl-bin` Lisp implementation. Later I'll show you how to redefine these settings.
+
+##### Running Mallet
+
+Set `:mallet t` to install and run [Mallet](https://github.com/fukamachi/mallet)
+as an additional check in the same job. Mallet scans the repository root by
+default. Pass `:mallet-paths` to limit the scan to specific files or directories.
+
+```lisp
+(40ants-ci/jobs/linter:linter :mallet t
+                             :mallet-paths '(\"src\" \"tests\" \"example.asd\"))
+```
+
+Mallet reads `.mallet.lisp` from the repository root. For example, exclude
+generated files with this configuration:
+
+```lisp
+(:mallet-config
+ (:ignore \"generated/**\"))
+```
+
+For an exception limited to the next top-level form, use
+`#+mallet (declaim (mallet:suppress-next :no-ignore-errors))`.
+Within a function, use `#+mallet (declare (mallet:suppress :no-ignore-errors))`.
+See the [Qlot integration](https://github.com/fukamachi/qlot/pull/433/changes)
+for examples of both forms.
+
+The installer and binary come from the same pinned Mallet release.
+Mallet runs on Linux and `macOS` runners with x86-64 or aarch64 processors.
+By default, its warnings and errors fail the check.
 "
   (40ants-ci/jobs/linter:linter class))
 

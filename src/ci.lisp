@@ -38,7 +38,8 @@
   :jobs ((40ants-ci/jobs/linter:linter
           :asdf-systems ("40ants-ci"
                          "40ants-ci-tests")
-          :check-imports t)
+          :check-imports t
+          :mallet t)
          (40ants-ci/jobs/critic:critic
           :ignore-critiques ("function-too-long"
                              "check-prefix"))

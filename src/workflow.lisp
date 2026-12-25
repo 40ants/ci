@@ -4,8 +4,7 @@
                 #:*current-system*)
   (:import-from #:40ants-ci/jobs/job)
   (:import-from #:40ants-ci/utils
-                #:to-env-alist
-                #:ensure-primary-system)
+                #:to-env-alist)
   (:import-from #:40ants-ci/vars)
   (:import-from #:alexandria
                 #:with-output-to-file)
@@ -64,7 +63,7 @@
     (setf (getf initargs :jobs)
           (mapcar #'make-job
                   (getf initargs :jobs)))
-    
+
     (apply #'call-next-method
            workflow
            initargs)))
@@ -100,7 +99,7 @@
                ;; We don't want to eval plists
                (keywordp (first arg))))
       arg
-      (eval arg)))
+      (eval arg))) ; mallet:suppress no-eval
 
 
 (defun make-job (name-and-optional-args)
@@ -118,7 +117,7 @@
     (setf (gethash (package-name package)
                    *registered-workflows*)
           (make-hash-table :test 'equal)))
-  
+
   (setf (gethash (slot-value workflow 'name)
                  (gethash (package-name package)
                           *registered-workflows*))
@@ -168,7 +167,7 @@
        `(("push" . (("branches" . ,(on-push-to workflow))))))
      (when (on-pull-request workflow)
        '(("pull_request" . :null)))
-     
+
      (when (by-cron workflow)
        `(("schedule" .
                      ,(loop for schedule in (by-cron workflow)
@@ -195,7 +194,7 @@
       (append
        `(("name" . ,(symbol-name
                      (name workflow))))
-       
+
        (when triggers
          `(("on" . ,triggers)))
 

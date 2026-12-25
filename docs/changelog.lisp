@@ -9,9 +9,9 @@
                               "ASDF"
                               "CI"
                               "secrets.DEPLOY_TRIGGER_TOKEN"
-			      "DEPLOY_TRIGGER_TOKEN"
+                              "DEPLOY_TRIGGER_TOKEN"
                               "secrets.GITHUB_TOKEN"
-			      "GITHUB_TOKEN"
+                              "GITHUB_TOKEN"
                               "OSX")
                :external-docs ("https://40ants.com/40ants-asdf-system/"))
   (0.18.0 2025-02-25

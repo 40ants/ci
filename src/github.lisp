@@ -24,7 +24,7 @@
 
 (defmethod generate ((system asdf:system) path)
   ;; For system, we try to find all system packages
-  ;; and execute generate for each of them: 
+  ;; and execute generate for each of them:
   (let* ((*current-system* system)
          (path (or path
                    (make-github-workflows-path system))))
