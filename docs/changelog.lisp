@@ -14,6 +14,16 @@
                               "GITHUB_TOKEN"
                               "OSX")
                :external-docs ("https://40ants.com/40ants-asdf-system/"))
+  (0.19.0 2026-12-25
+          "
+Added
+=====
+
+- The `linter` job accepts `:mallet t` to install and run Mallet 0.10.1
+  alongside [`SBLint`](https://github.com/cxxxr/sblint). Mallet scans the repository root by default.
+  Use `:mallet-paths` to limit the scan to specific files and directories.
+- The 40ants-ci workflow now runs Mallet on the repository.
+")
   (0.18.0 2025-02-25
           "
 Added
