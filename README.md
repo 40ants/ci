@@ -38,7 +38,7 @@ actions and [`SBLint`][2f94] to check code for compilation errors.
 ## Quickstart
 
 This system allows you to define workflows in the lisp code. The best way is to make these
-definitions a part of your `ASDF` system. This way `40ants-ci` ([`1`][900b] [`2`][b171]) will be able to
+definitions a part of your `ASDF` system. This way `40ants-ci` ([`1`][b171] [`2`][900b]) will be able to
 automatically understand for which system it builds a workflow.
 
 Each workflow consists of jobs and each job is a number of steps.
@@ -83,13 +83,13 @@ git tag will be pushed. Here is an [example][1cec] how to setup this kind of qui
 ```
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-20FUNCTION-29"></a>
 
-##### [function](971b) `40ants-ci/jobs/autotag:autotag` &key (filename \*default-filename\*) (regex \*default-regex\*) (tag-prefix \*default-tag-prefix\*) (token-pattern \*default-token-pattern\*) env
+##### [function](dab1) `40ants-ci/jobs/autotag:autotag` &key (filename \*default-filename\*) (regex \*default-regex\*) (tag-prefix \*default-tag-prefix\*) (token-pattern \*default-token-pattern\*) env
 
 Creates a job which will run autotagger to create a new git tag for release.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-20CLASS-29"></a>
 
-##### [class](e9df) `40ants-ci/jobs/autotag:autotag` (job)
+##### [class](b946) `40ants-ci/jobs/autotag:autotag` (job)
 
 This type of the job created a git tag when finds a new tag in specified file.
 
@@ -158,9 +158,38 @@ Here you can see, a few steps in the job:
 Another interesting thing is that this workflow automatically uses `ubuntu-latest` `OS`,
 `Quicklisp` and `sbcl-bin` Lisp implementation. Later I'll show you how to redefine these settings.
 
+<a id="running-mallet"></a>
+
+##### Running Mallet
+
+Set `:mallet t` to install and run [Mallet][6975]
+as an additional check in the same job. Mallet scans the repository root by
+default. Pass `:mallet-paths` to limit the scan to specific files or directories.
+
+```lisp
+(40ants-ci/jobs/linter:linter :mallet t
+                             :mallet-paths '("src" "tests" "example.asd"))
+```
+Mallet reads `.mallet.lisp` from the repository root. For example, exclude
+generated files with this configuration:
+
+```lisp
+(:mallet-config
+ (:ignore "generated/**"))
+```
+For an exception limited to the next top-level form, use
+`#+mallet (declaim (mallet:suppress-next :no-ignore-errors))`.
+Within a function, use `#+mallet (declare (mallet:suppress :no-ignore-errors))`.
+See the [Qlot integration][a552]
+for examples of both forms.
+
+The installer and binary come from the same pinned Mallet release.
+Mallet runs on Linux and `macOS` runners with x86-64 or aarch64 processors.
+By default, its warnings and errors fail the check.
+
 <a id="x-2840ANTS-CI-2FJOBS-2FLINTER-3ALINTER-20CLASS-29"></a>
 
-##### [class](f702) `40ants-ci/jobs/linter:linter` (lisp-job)
+##### [class](770b) `40ants-ci/jobs/linter:linter` (lisp-job)
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-40CRITIC-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -196,7 +225,7 @@ to learn about supported arguments.
 
 #### Running Tests
 
-Another interesting job type is `40ants-ci/jobs/run-tests:run-tests` ([`1`][e35d] [`2`][6cb7]).
+Another interesting job type is `40ants-ci/jobs/run-tests:run-tests` ([`1`][6cb7] [`2`][e35d]).
 
 When using this job type, make sure, your system
 runs tests on `(ASDF:TEST-SYSTEM :system-name)` call
@@ -349,7 +378,7 @@ Here is how these jobs will look like in the GitHub interface:
 
 #### Building Docs
 
-Third predefined job type is `40ants-ci/jobs/docs:build-docs` ([`1`][13b8] [`2`][1ddb]).
+Third predefined job type is `40ants-ci/jobs/docs:build-docs` ([`1`][1ddb] [`2`][13b8]).
 It uses [40ants/build-docs][613f]
 action and will work only if your `ASDF` system uses a documentation builder supported by
 [40ants/docs-builder][f2be].
@@ -552,7 +581,7 @@ job which takes care about lisp installation and then calls a custom step:
                                                                           "ros config")))))
 ```
 Here we are using the class [`40ants-ci/jobs/lisp-job:lisp-job`][2f4c] which is base for most classes in this `ASDF` system
-and pass a custom `40ants-ci/steps/sh:sh` ([`1`][4d70] [`2`][0f59]) step to it. This step will be called after the repostory checkout and `CCL-BIN` lisp installation.
+and pass a custom `40ants-ci/steps/sh:sh` ([`1`][0f59] [`2`][4d70]) step to it. This step will be called after the repostory checkout and `CCL-BIN` lisp installation.
 so, thus when this step will run `ros config` command, it will output something like that:
 
 ```
@@ -578,7 +607,7 @@ Pay attention to the `NAME` argument of [`40ants-ci/jobs/lisp-job:lisp-job`][2f4
 
 <a id="x-28-23A-28-289-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-22-29-20PACKAGE-29"></a>
 
-#### [package](3322) `40ants-ci`
+#### [package](bd86) `40ants-ci`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-3FFunctions-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -586,7 +615,7 @@ Pay attention to the `NAME` argument of [`40ants-ci/jobs/lisp-job:lisp-job`][2f4
 
 <a id="x-2840ANTS-CI-3AGENERATE-20FUNCTION-29"></a>
 
-##### [function](a8e3) `40ants-ci:generate` system &key path
+##### [function](9bb7) `40ants-ci:generate` system &key path
 
 Generates GitHub workflow for given `ASDF` system.
 
@@ -602,7 +631,7 @@ to .github/workflow/ relarive to the `SYSTEM`.
 
 <a id="x-28-23A-28-2816-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FGITHUB-22-29-20PACKAGE-29"></a>
 
-#### [package](f225) `40ants-ci/github`
+#### [package](0f57) `40ants-ci/github`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FGITHUB-3FGenerics-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -610,11 +639,11 @@ to .github/workflow/ relarive to the `SYSTEM`.
 
 <a id="x-2840ANTS-CI-2FGITHUB-3AGENERATE-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](8b88) `40ants-ci/github:generate` obj path
+##### [generic-function](caa7) `40ants-ci/github:generate` obj path
 
 <a id="x-2840ANTS-CI-2FGITHUB-3APREPARE-DATA-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](453c) `40ants-ci/github:prepare-data` obj
+##### [generic-function](9b2d) `40ants-ci/github:prepare-data` obj
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FGITHUB-3FVariables-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -622,7 +651,7 @@ to .github/workflow/ relarive to the `SYSTEM`.
 
 <a id="x-2840ANTS-CI-2FVARS-3A-2ACURRENT-SYSTEM-2A-20-28VARIABLE-29-29"></a>
 
-##### [variable](34e5) `40ants-ci/vars:*current-system*` -unbound-
+##### [variable](ee7a) `40ants-ci/vars:*current-system*` -unbound-
 
 When workflow is generated for `ASDF` system, this variable will contain a primary `ASDF` system.
 
@@ -632,7 +661,7 @@ When workflow is generated for `ASDF` system, this variable will contain a prima
 
 <a id="x-28-23A-28-2822-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FJOBS-2FAUTOTAG-22-29-20PACKAGE-29"></a>
 
-#### [package](cf23) `40ants-ci/jobs/autotag`
+#### [package](fc8a) `40ants-ci/jobs/autotag`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FAUTOTAG-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -644,7 +673,7 @@ When workflow is generated for `ASDF` system, this variable will contain a prima
 
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-20CLASS-29"></a>
 
-###### [class](e9df) `40ants-ci/jobs/autotag:autotag` (job)
+###### [class](b946) `40ants-ci/jobs/autotag:autotag` (job)
 
 This type of the job created a git tag when finds a new tag in specified file.
 
@@ -652,25 +681,25 @@ This type of the job created a git tag when finds a new tag in specified file.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3AFILENAME-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-29-29"></a>
 
-###### [reader](bfb8) `40ants-ci/jobs/autotag:filename` (autotag) (:filename = \*default-filename\*)
+###### [reader](74c9) `40ants-ci/jobs/autotag:filename` (autotag) (:filename = \*default-filename\*)
 
 File where to search for version numbers.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3AREGEX-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-29-29"></a>
 
-###### [reader](44ee) `40ants-ci/jobs/autotag:regex` (autotag) (:regex = \*default-regex\*)
+###### [reader](c369) `40ants-ci/jobs/autotag:regex` (autotag) (:regex = \*default-regex\*)
 
 Regexp used to extract version numbers.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3ATAG-PREFIX-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-29-29"></a>
 
-###### [reader](610a) `40ants-ci/jobs/autotag:tag-prefix` (autotag) (:tag-prefix = \*default-tag-prefix\*)
+###### [reader](6d2c) `40ants-ci/jobs/autotag:tag-prefix` (autotag) (:tag-prefix = \*default-tag-prefix\*)
 
 Tag prefix.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3ATOKEN-PATTERN-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-29-29"></a>
 
-###### [reader](5e20) `40ants-ci/jobs/autotag:token-pattern` (autotag) (:token-pattern = \*default-token-pattern\*)
+###### [reader](60b5) `40ants-ci/jobs/autotag:token-pattern` (autotag) (:token-pattern = \*default-token-pattern\*)
 
 Auth token pattern.
 
@@ -680,7 +709,7 @@ Auth token pattern.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FAUTOTAG-3AAUTOTAG-20FUNCTION-29"></a>
 
-##### [function](971b) `40ants-ci/jobs/autotag:autotag` &key (filename \*default-filename\*) (regex \*default-regex\*) (tag-prefix \*default-tag-prefix\*) (token-pattern \*default-token-pattern\*) env
+##### [function](dab1) `40ants-ci/jobs/autotag:autotag` &key (filename \*default-filename\*) (regex \*default-regex\*) (tag-prefix \*default-tag-prefix\*) (token-pattern \*default-token-pattern\*) env
 
 Creates a job which will run autotagger to create a new git tag for release.
 
@@ -690,7 +719,7 @@ Creates a job which will run autotagger to create a new git tag for release.
 
 <a id="x-28-23A-28-2821-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FJOBS-2FCRITIC-22-29-20PACKAGE-29"></a>
 
-#### [package](0f5e) `40ants-ci/jobs/critic`
+#### [package](2bf0) `40ants-ci/jobs/critic`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FCRITIC-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -702,19 +731,19 @@ Creates a job which will run autotagger to create a new git tag for release.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FCRITIC-3ACRITIC-20CLASS-29"></a>
 
-###### [class](575f) `40ants-ci/jobs/critic:critic` (lisp-job)
+###### [class](e005) `40ants-ci/jobs/critic:critic` (lisp-job)
 
 **Readers**
 
 <a id="x-2840ANTS-CI-2FJOBS-2FCRITIC-3AASDF-SYSTEMS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FCRITIC-3ACRITIC-29-29"></a>
 
-###### [reader](9ad0) `40ants-ci/jobs/critic:asdf-systems` (critic) (:asdf-systems)
+###### [reader](2522) `40ants-ci/jobs/critic:asdf-systems` (critic) (:asdf-systems)
 
 Critic can validate more than one system, but for the base class we need provide only one.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FCRITIC-3AIGNORE-CRITIQUES-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FCRITIC-3ACRITIC-29-29"></a>
 
-###### [reader](e2d4) `40ants-ci/jobs/critic:ignore-critiques` (critic) (:ignore-critiques)
+###### [reader](e1e4) `40ants-ci/jobs/critic:ignore-critiques` (critic) (:ignore-critiques)
 
 A list strigns with names of critiques to ignore.
 
@@ -724,7 +753,7 @@ A list strigns with names of critiques to ignore.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FCRITIC-3ACRITIC-20FUNCTION-29"></a>
 
-##### [function](b744) `40ants-ci/jobs/critic:critic` &key asdf-systems asdf-version ignore-critiques env
+##### [function](9b19) `40ants-ci/jobs/critic:critic` &key asdf-systems asdf-version ignore-critiques env
 
 Creates a job which will run Lisp Critic for given `ASDF` systems.
 
@@ -740,7 +769,7 @@ a string. By default, the latest `ASDF` version will be used.
 
 <a id="x-28-23A-28-2819-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FJOBS-2FDOCS-22-29-20PACKAGE-29"></a>
 
-#### [package](d490) `40ants-ci/jobs/docs`
+#### [package](c57e) `40ants-ci/jobs/docs`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FDOCS-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -752,7 +781,7 @@ a string. By default, the latest `ASDF` version will be used.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FDOCS-3ABUILD-DOCS-20CLASS-29"></a>
 
-###### [class](9dfc) `40ants-ci/jobs/docs:build-docs` (lisp-job)
+###### [class](e6e4) `40ants-ci/jobs/docs:build-docs` (lisp-job)
 
 Builds documentation and uploads it to GitHub using ["40ants/build-docs" github action][613f].
 
@@ -760,7 +789,7 @@ Builds documentation and uploads it to GitHub using ["40ants/build-docs" github 
 
 <a id="x-2840ANTS-CI-2FJOBS-2FDOCS-3AERROR-ON-WARNINGS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FDOCS-3ABUILD-DOCS-29-29"></a>
 
-###### [reader](20c5) `40ants-ci/jobs/docs:error-on-warnings` (build-docs) (:error-on-warnings = t)
+###### [reader](c103) `40ants-ci/jobs/docs:error-on-warnings` (build-docs) (:error-on-warnings = t)
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FDOCS-3FFunctions-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -768,7 +797,7 @@ Builds documentation and uploads it to GitHub using ["40ants/build-docs" github 
 
 <a id="x-2840ANTS-CI-2FJOBS-2FDOCS-3ABUILD-DOCS-20FUNCTION-29"></a>
 
-##### [function](267e) `40ants-ci/jobs/docs:build-docs` &rest args &key (error-on-warnings t) os permissions exclude env steps steps-before steps-after roswell-version asdf-version qlot-version quicklisp lisp asdf-system qlfile checkout-submodules dynamic-space-size
+##### [function](3b13) `40ants-ci/jobs/docs:build-docs` &rest args &key (error-on-warnings t) os permissions exclude env steps steps-before steps-after roswell-version asdf-version qlot-version quicklisp lisp asdf-system qlfile checkout-submodules dynamic-space-size
 
 Creates a job of class [`build-docs`][1ddb].
 
@@ -778,7 +807,7 @@ Creates a job of class [`build-docs`][1ddb].
 
 <a id="x-28-23A-28-2818-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FJOBS-2FJOB-22-29-20PACKAGE-29"></a>
 
-#### [package](cf1b) `40ants-ci/jobs/job`
+#### [package](050d) `40ants-ci/jobs/job`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FJOB-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -790,41 +819,41 @@ Creates a job of class [`build-docs`][1ddb].
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AJOB-20CLASS-29"></a>
 
-###### [class](4359) `40ants-ci/jobs/job:job` ()
+###### [class](384e) `40ants-ci/jobs/job:job` ()
 
 **Readers**
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AEXCLUDE-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](7f79) `40ants-ci/jobs/job:exclude` (job) (:exclude = nil)
+###### [reader](e81c) `40ants-ci/jobs/job:exclude` (job) (:exclude = nil)
 
 A list of plists denoting matrix combinations to be excluded.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AEXPLICIT-STEPS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](0675) `40ants-ci/jobs/job:explicit-steps` (job) (:steps = nil)
+###### [reader](a00c) `40ants-ci/jobs/job:explicit-steps` (job) (:steps = nil)
 
 This slot holds steps given as a `STEPS` argument to a job constructor. Depending on a job class, it might add additional steps around these explicit steps.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AJOB-ENV-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](7dee) `40ants-ci/jobs/job:job-env` (job) (:env = nil)
+###### [reader](4b10) `40ants-ci/jobs/job:job-env` (job) (:env = nil)
 
 An alist of environment variables and their values to be added on job level. Values are evaluated in runtime.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3ANAME-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](12d5) `40ants-ci/jobs/job:name` (job) (:name)
+###### [reader](44bd) `40ants-ci/jobs/job:name` (job) (:name)
 
 If this name was not given in constructor, then name will be lowercased name of the job class.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AOS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](179b) `40ants-ci/jobs/job:os` (job) (:OS = "ubuntu-latest")
+###### [reader](2cbd) `40ants-ci/jobs/job:os` (job) (:OS = "ubuntu-latest")
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3APERMISSIONS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](7b3f) `40ants-ci/jobs/job:permissions` (job) (:permissions = nil)
+###### [reader](a1e6) `40ants-ci/jobs/job:permissions` (job) (:permissions = nil)
 
 A plist of permissions need for running the job.
 
@@ -837,13 +866,13 @@ Use default-initargs to override permissions in subclasses:
 ```
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3ASTEPS-AFTER-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](c4db) `40ants-ci/jobs/job:steps-after` (job) (:steps-after = nil)
+###### [reader](5e00) `40ants-ci/jobs/job:steps-after` (job) (:steps-after = nil)
 
 This slot holds steps given as a `STEPS-AFTER` argument to a job constructor. These steps will be appended to steps returned by the [`job`][17c5] class.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3ASTEPS-BEFORE-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FJOB-3AJOB-29-29"></a>
 
-###### [reader](977e) `40ants-ci/jobs/job:steps-before` (job) (:steps-before = nil)
+###### [reader](2f0a) `40ants-ci/jobs/job:steps-before` (job) (:steps-before = nil)
 
 This slot holds steps given as a `STEPS-BEFORE` argument to a job constructor. These steps will be prepended to steps returned by the [`job`][17c5] class.
 
@@ -853,25 +882,25 @@ This slot holds steps given as a `STEPS-BEFORE` argument to a job constructor. T
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AMAKE-ENV-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](71b9) `40ants-ci/jobs/job:make-env` job
+##### [generic-function](f0f8) `40ants-ci/jobs/job:make-env` job
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AMAKE-MATRIX-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](9b6c) `40ants-ci/jobs/job:make-matrix` job
+##### [generic-function](cf31) `40ants-ci/jobs/job:make-matrix` job
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AMAKE-PERMISSIONS-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](3591) `40ants-ci/jobs/job:make-permissions` job
+##### [generic-function](16bf) `40ants-ci/jobs/job:make-permissions` job
 
 Should return an alist with mapping from string to string where keys are scopes and values are permission names. Default method generates this alist from the plist of job's "permissions" slot.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3ASTEPS-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](9cab) `40ants-ci/jobs/job:steps` job
+##### [generic-function](1f81) `40ants-ci/jobs/job:steps` job
 
 <a id="x-2840ANTS-CI-2FJOBS-2FJOB-3AUSE-MATRIX-P-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](937c) `40ants-ci/jobs/job:use-matrix-p` job
+##### [generic-function](90ef) `40ants-ci/jobs/job:use-matrix-p` job
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-4040ANTS-CI-2FJOBS-2FLINTER-3FPACKAGE-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -879,7 +908,7 @@ Should return an alist with mapping from string to string where keys are scopes 
 
 <a id="x-28-23A-28-2821-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FJOBS-2FLINTER-22-29-20PACKAGE-29"></a>
 
-#### [package](c856) `40ants-ci/jobs/linter`
+#### [package](492f) `40ants-ci/jobs/linter`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FLINTER-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -891,19 +920,19 @@ Should return an alist with mapping from string to string where keys are scopes 
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLINTER-3ALINTER-20CLASS-29"></a>
 
-###### [class](f702) `40ants-ci/jobs/linter:linter` (lisp-job)
+###### [class](770b) `40ants-ci/jobs/linter:linter` (lisp-job)
 
 **Readers**
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLINTER-3AASDF-SYSTEMS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLINTER-3ALINTER-29-29"></a>
 
-###### [reader](d02c) `40ants-ci/jobs/linter:asdf-systems` (linter) (:asdf-systems = nil)
+###### [reader](1a4b) `40ants-ci/jobs/linter:asdf-systems` (linter) (:asdf-systems = nil)
 
 Linter can validate more than one system, but for the base class we need provide only one.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLINTER-3ACHECK-IMPORTS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLINTER-3ALINTER-29-29"></a>
 
-###### [reader](52cc) `40ants-ci/jobs/linter:check-imports` (linter) (:check-imports = nil)
+###### [reader](e258) `40ants-ci/jobs/linter:check-imports` (linter) (:check-imports = nil)
 
 Linter will check for missing or unused imports of package-inferred systems.
 
@@ -913,12 +942,16 @@ Linter will check for missing or unused imports of package-inferred systems.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLINTER-3ALINTER-20FUNCTION-29"></a>
 
-##### [function](0425) `40ants-ci/jobs/linter:linter` &rest args &key asdf-systems check-imports os permissions exclude env steps steps-before steps-after roswell-version asdf-version qlot-version quicklisp lisp qlfile checkout-submodules dynamic-space-size
+##### [function](d511) `40ants-ci/jobs/linter:linter` &rest args &key asdf-systems check-imports mallet mallet-paths os permissions exclude env steps steps-before steps-after roswell-version asdf-version qlot-version quicklisp lisp qlfile checkout-submodules dynamic-space-size
 
 Creates a job which will run `SBL`int for given `ASDF` systems.
 
 If no `ASD` files given, it will use all `ASD` files from
 the current `ASDF` system.
+
+Set `MALLET` to T to install and run Mallet as an additional check.
+`MALLET-PATHS` is a list of path strings relative to the repository root.
+When the list is empty, Mallet scans the repository root.
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-4040ANTS-CI-2FJOBS-2FLISP-JOB-3FPACKAGE-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -926,7 +959,7 @@ the current `ASDF` system.
 
 <a id="x-28-23A-28-2823-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FJOBS-2FLISP-JOB-22-29-20PACKAGE-29"></a>
 
-#### [package](bc98) `40ants-ci/jobs/lisp-job`
+#### [package](255b) `40ants-ci/jobs/lisp-job`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FLISP-JOB-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -938,7 +971,7 @@ the current `ASDF` system.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-20CLASS-29"></a>
 
-###### [class](8702) `40ants-ci/jobs/lisp-job:lisp-job` (job)
+###### [class](4a59) `40ants-ci/jobs/lisp-job:lisp-job` (job)
 
 This job checkouts the sources, installs Roswell and Qlot. Also, it caches results between runs.
 
@@ -946,47 +979,47 @@ This job checkouts the sources, installs Roswell and Qlot. Also, it caches resul
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3AASDF-SYSTEM-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](e646) `40ants-ci/jobs/lisp-job:asdf-system` (lisp-job) (:asdf-system = nil)
+###### [reader](5578) `40ants-ci/jobs/lisp-job:asdf-system` (lisp-job) (:asdf-system = nil)
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3AASDF-VERSION-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](0228) `40ants-ci/jobs/lisp-job:asdf-version` (lisp-job) (:asdf-version = nil)
+###### [reader](088f) `40ants-ci/jobs/lisp-job:asdf-version` (lisp-job) (:asdf-version = nil)
 
 `ASDF` version to use when setting up Lisp environment. If `NIL`, then the latest will be used.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3ACHECKOUT-SUBMODULES-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](6a98) `40ants-ci/jobs/lisp-job:checkout-submodules` (lisp-job) (:checkout-submodules = nil)
+###### [reader](27f7) `40ants-ci/jobs/lisp-job:checkout-submodules` (lisp-job) (:checkout-submodules = nil)
 
 If this flag is true, then we will command actions/checkout action to checkout submodules.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3ADYNAMIC-SPACE-SIZE-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](3c6b) `40ants-ci/jobs/lisp-job:dynamic-space-size` (lisp-job) (:dynamic-space-size = nil)
+###### [reader](0261) `40ants-ci/jobs/lisp-job:dynamic-space-size` (lisp-job) (:dynamic-space-size = nil)
 
 Dynamic space size for `SBCL`.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](ae94) `40ants-ci/jobs/lisp-job:lisp` (lisp-job) (:LISP = "sbcl-bin")
+###### [reader](fab0) `40ants-ci/jobs/lisp-job:lisp` (lisp-job) (:LISP = "sbcl-bin")
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3AQLFILE-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](fc6f) `40ants-ci/jobs/lisp-job:qlfile` (lisp-job) (:qlfile = nil)
+###### [reader](3dd2) `40ants-ci/jobs/lisp-job:qlfile` (lisp-job) (:qlfile = nil)
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3AQLOT-VERSION-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](144a) `40ants-ci/jobs/lisp-job:qlot-version` (lisp-job) (:qlot-version = nil)
+###### [reader](0064) `40ants-ci/jobs/lisp-job:qlot-version` (lisp-job) (:qlot-version = nil)
 
 Qlot version to use when setting up Lisp environment. If `NIL`, then will be used version, pinned in `setup-lisp` github action.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3AQUICKLISP-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](f025) `40ants-ci/jobs/lisp-job:quicklisp` (lisp-job) (:QUICKLISP = "quicklisp")
+###### [reader](1e42) `40ants-ci/jobs/lisp-job:quicklisp` (lisp-job) (:QUICKLISP = "quicklisp")
 
 <a id="x-2840ANTS-CI-2FJOBS-2FLISP-JOB-3AROSWELL-VERSION-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FLISP-JOB-3ALISP-JOB-29-29"></a>
 
-###### [reader](e5e3) `40ants-ci/jobs/lisp-job:roswell-version` (lisp-job) (:roswell-version = nil)
+###### [reader](96b7) `40ants-ci/jobs/lisp-job:roswell-version` (lisp-job) (:roswell-version = nil)
 
 Roswell version to use when setting up Lisp environment. If `NIL`, then will be used version, pinned in `setup-lisp` github action.
 
@@ -996,7 +1029,7 @@ Roswell version to use when setting up Lisp environment. If `NIL`, then will be 
 
 <a id="x-28-23A-28-2824-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FJOBS-2FRUN-TESTS-22-29-20PACKAGE-29"></a>
 
-#### [package](9ad5) `40ants-ci/jobs/run-tests`
+#### [package](82ae) `40ants-ci/jobs/run-tests`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FRUN-TESTS-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1008,7 +1041,7 @@ Roswell version to use when setting up Lisp environment. If `NIL`, then will be 
 
 <a id="x-2840ANTS-CI-2FJOBS-2FRUN-TESTS-3ARUN-TESTS-20CLASS-29"></a>
 
-###### [class](4ab6) `40ants-ci/jobs/run-tests:run-tests` (lisp-job)
+###### [class](e3cc) `40ants-ci/jobs/run-tests:run-tests` (lisp-job)
 
 This job test runs tests for a given `ASDF` system.
 
@@ -1016,11 +1049,11 @@ This job test runs tests for a given `ASDF` system.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FRUN-TESTS-3ACOVERAGE-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FRUN-TESTS-3ARUN-TESTS-29-29"></a>
 
-###### [reader](d3d2) `40ants-ci/jobs/run-tests:coverage` (run-tests) (:coverage = nil)
+###### [reader](90af) `40ants-ci/jobs/run-tests:coverage` (run-tests) (:coverage = nil)
 
 <a id="x-2840ANTS-CI-2FJOBS-2FRUN-TESTS-3ACUSTOM-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FJOBS-2FRUN-TESTS-3ARUN-TESTS-29-29"></a>
 
-###### [reader](79b7) `40ants-ci/jobs/run-tests:custom` (run-tests) (:custom = nil)
+###### [reader](d338) `40ants-ci/jobs/run-tests:custom` (run-tests) (:custom = nil)
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FJOBS-2FRUN-TESTS-3FFunctions-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1028,7 +1061,7 @@ This job test runs tests for a given `ASDF` system.
 
 <a id="x-2840ANTS-CI-2FJOBS-2FRUN-TESTS-3ARUN-TESTS-20FUNCTION-29"></a>
 
-##### [function](4e17) `40ants-ci/jobs/run-tests:run-tests` &rest rest &key coverage custom os permissions steps steps-before steps-after env roswell-version asdf-version qlot-version lisp exclude qlfile quicklisp asdf-system checkout-submodules dynamic-space-size
+##### [function](10e8) `40ants-ci/jobs/run-tests:run-tests` &rest rest &key coverage custom os permissions steps steps-before steps-after env roswell-version asdf-version qlot-version lisp exclude qlfile quicklisp asdf-system checkout-submodules dynamic-space-size
 
 Creates a job step of class [`run-tests`][6cb7].
 
@@ -1038,7 +1071,7 @@ Creates a job step of class [`run-tests`][6cb7].
 
 <a id="x-28-23A-28-2822-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FSTEPS-2FACTION-22-29-20PACKAGE-29"></a>
 
-#### [package](50d0) `40ants-ci/steps/action`
+#### [package](e428) `40ants-ci/steps/action`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FSTEPS-2FACTION-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1050,19 +1083,19 @@ Creates a job step of class [`run-tests`][6cb7].
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FACTION-3AACTION-20CLASS-29"></a>
 
-###### [class](4a34) `40ants-ci/steps/action:action` (step)
+###### [class](e8c9) `40ants-ci/steps/action:action` (step)
 
 **Readers**
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FACTION-3AACTION-ARGS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FACTION-3AACTION-29-29"></a>
 
-###### [reader](a945) `40ants-ci/steps/action:action-args` (action) (:args)
+###### [reader](1fc7) `40ants-ci/steps/action:action-args` (action) (:args)
 
 A plist to be passed as "with" dictionary to the action.
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FACTION-3AUSES-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FACTION-3AACTION-29-29"></a>
 
-###### [reader](6673) `40ants-ci/steps/action:uses` (action) (:uses)
+###### [reader](e479) `40ants-ci/steps/action:uses` (action) (:uses)
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FSTEPS-2FACTION-3FFunctions-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1070,7 +1103,7 @@ A plist to be passed as "with" dictionary to the action.
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FACTION-3AACTION-20FUNCTION-29"></a>
 
-##### [function](56bb) `40ants-ci/steps/action:action` name uses &rest args &key id if env &allow-other-keys
+##### [function](f821) `40ants-ci/steps/action:action` name uses &rest args &key id if env &allow-other-keys
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-4040ANTS-CI-2FSTEPS-2FSH-3FPACKAGE-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1078,7 +1111,7 @@ A plist to be passed as "with" dictionary to the action.
 
 <a id="x-28-23A-28-2818-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FSTEPS-2FSH-22-29-20PACKAGE-29"></a>
 
-#### [package](d9f7) `40ants-ci/steps/sh`
+#### [package](c97f) `40ants-ci/steps/sh`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FSTEPS-2FSH-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1090,17 +1123,17 @@ A plist to be passed as "with" dictionary to the action.
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSH-3ASH-20CLASS-29"></a>
 
-###### [class](ae00) `40ants-ci/steps/sh:sh` (step)
+###### [class](f6b5) `40ants-ci/steps/sh:sh` (step)
 
 **Readers**
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSH-3ACOMMAND-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FSH-3ASH-29-29"></a>
 
-###### [reader](fb4c) `40ants-ci/steps/sh:command` (sh) (:command)
+###### [reader](aeee) `40ants-ci/steps/sh:command` (sh) (:command)
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSH-3ASHELL-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FSH-3ASH-29-29"></a>
 
-###### [reader](5684) `40ants-ci/steps/sh:shell` (sh) (:shell = \*default-shell\*)
+###### [reader](5db4) `40ants-ci/steps/sh:shell` (sh) (:shell = \*default-shell\*)
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FSTEPS-2FSH-3FFunctions-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1108,7 +1141,7 @@ A plist to be passed as "with" dictionary to the action.
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSH-3ASH-20FUNCTION-29"></a>
 
-##### [function](974d) `40ants-ci/steps/sh:sh` name command &key id if (shell \*default-shell\*) env
+##### [function](9ea1) `40ants-ci/steps/sh:sh` name command &key id if (shell \*default-shell\*) env
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FSTEPS-2FSH-3FMacros-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1116,7 +1149,7 @@ A plist to be passed as "with" dictionary to the action.
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSH-3ASECTIONS-20-2840ANTS-DOC-2FLOCATIVES-3AMACRO-29-29"></a>
 
-##### [macro](fa6d) `40ants-ci/steps/sh:sections` &body body
+##### [macro](f79d) `40ants-ci/steps/sh:sections` &body body
 
 Returns a string with a bash script where some parts are grouped.
 
@@ -1152,7 +1185,7 @@ echo ::endgroup::
 
 <a id="x-28-23A-28-2820-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FSTEPS-2FSTEP-22-29-20PACKAGE-29"></a>
 
-#### [package](aad9) `40ants-ci/steps/step`
+#### [package](0be7) `40ants-ci/steps/step`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FSTEPS-2FSTEP-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1164,27 +1197,27 @@ echo ::endgroup::
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-20CLASS-29"></a>
 
-###### [class](bdb3) `40ants-ci/steps/step:step` ()
+###### [class](9542) `40ants-ci/steps/step:step` ()
 
 **Readers**
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSTEP-3AENV-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-29-29"></a>
 
-###### [reader](58c2) `40ants-ci/steps/step:env` (step) (:env = nil)
+###### [reader](e22c) `40ants-ci/steps/step:env` (step) (:env = nil)
 
 An alist of environment variables.
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-ID-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-29-29"></a>
 
-###### [reader](581c) `40ants-ci/steps/step:step-id` (step) (:id = nil)
+###### [reader](1937) `40ants-ci/steps/step:step-id` (step) (:id = nil)
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-IF-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-29-29"></a>
 
-###### [reader](404e) `40ants-ci/steps/step:step-if` (step) (:if = nil)
+###### [reader](9046) `40ants-ci/steps/step:step-if` (step) (:if = nil)
 
 <a id="x-2840ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-NAME-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FSTEPS-2FSTEP-3ASTEP-29-29"></a>
 
-###### [reader](3f7d) `40ants-ci/steps/step:step-name` (step) (:name = nil)
+###### [reader](b024) `40ants-ci/steps/step:step-name` (step) (:name = nil)
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-4040ANTS-CI-2FUTILS-3FPACKAGE-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1192,7 +1225,7 @@ An alist of environment variables.
 
 <a id="x-28-23A-28-2815-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FUTILS-22-29-20PACKAGE-29"></a>
 
-#### [package](8cda) `40ants-ci/utils`
+#### [package](aa47) `40ants-ci/utils`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FUTILS-3FGenerics-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1200,7 +1233,7 @@ An alist of environment variables.
 
 <a id="x-2840ANTS-CI-2FUTILS-3ASYSTEM-PACKAGES-20GENERIC-FUNCTION-29"></a>
 
-##### [generic-function](3c5f) `40ants-ci/utils:system-packages` system
+##### [generic-function](6315) `40ants-ci/utils:system-packages` system
 
 Returns a list of packages created by `ASDF` system.
 
@@ -1224,7 +1257,7 @@ CL-USER> (docs-builder/utils:system-packages :docs-builder)
 
 <a id="x-2840ANTS-CI-2FUTILS-3AALISTP-20FUNCTION-29"></a>
 
-##### [function](1c52) `40ants-ci/utils:alistp` list
+##### [function](39f6) `40ants-ci/utils:alistp` list
 
 Test wheather `LIST` argument is a properly formed alist.
 
@@ -1237,11 +1270,11 @@ to `JSON` propertly.
 
 <a id="x-2840ANTS-CI-2FUTILS-3ACURRENT-SYSTEM-NAME-20FUNCTION-29"></a>
 
-##### [function](7b26) `40ants-ci/utils:current-system-name`
+##### [function](c1aa) `40ants-ci/utils:current-system-name`
 
 <a id="x-2840ANTS-CI-2FUTILS-3ADEDENT-20FUNCTION-29"></a>
 
-##### [function](70e8) `40ants-ci/utils:dedent` text
+##### [function](fc73) `40ants-ci/utils:dedent` text
 
 Removes common leading whitespace from each string.
 
@@ -1281,19 +1314,19 @@ it will output HELLO-WORLD."
 ```
 <a id="x-2840ANTS-CI-2FUTILS-3AENSURE-LIST-OF-PLISTS-20FUNCTION-29"></a>
 
-##### [function](8a90) `40ants-ci/utils:ensure-list-of-plists` data
+##### [function](64a2) `40ants-ci/utils:ensure-list-of-plists` data
 
 <a id="x-2840ANTS-CI-2FUTILS-3AENSURE-PRIMARY-SYSTEM-20FUNCTION-29"></a>
 
-##### [function](28d6) `40ants-ci/utils:ensure-primary-system` system
+##### [function](3e39) `40ants-ci/utils:ensure-primary-system` system
 
 <a id="x-2840ANTS-CI-2FUTILS-3AMAKE-GITHUB-WORKFLOWS-PATH-20FUNCTION-29"></a>
 
-##### [function](a4f5) `40ants-ci/utils:make-github-workflows-path` system
+##### [function](2cc2) `40ants-ci/utils:make-github-workflows-path` system
 
 <a id="x-2840ANTS-CI-2FUTILS-3APLIST-TO-ALIST-20FUNCTION-29"></a>
 
-##### [function](9ae9) `40ants-ci/utils:plist-to-alist` plist &key (string-keys t) (lowercase t)
+##### [function](bd97) `40ants-ci/utils:plist-to-alist` plist &key (string-keys t) (lowercase t)
 
 Make an alist from a plist `PLIST`.
 
@@ -1301,19 +1334,19 @@ By default, transforms keys to lowercased strings
 
 <a id="x-2840ANTS-CI-2FUTILS-3APLISTP-20FUNCTION-29"></a>
 
-##### [function](6ac7) `40ants-ci/utils:plistp` list
+##### [function](077c) `40ants-ci/utils:plistp` list
 
 Test wheather `LIST` is a properly formed plist.
 
 <a id="x-2840ANTS-CI-2FUTILS-3ASINGLE-20FUNCTION-29"></a>
 
-##### [function](fc5f) `40ants-ci/utils:single` list
+##### [function](4485) `40ants-ci/utils:single` list
 
 Test wheather `LIST` contains exactly 1 element.
 
 <a id="x-2840ANTS-CI-2FUTILS-3ATO-JSON-20FUNCTION-29"></a>
 
-##### [function](9e2d) `40ants-ci/utils:to-json` data
+##### [function](6f51) `40ants-ci/utils:to-json` data
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-4040ANTS-CI-2FVARS-3FPACKAGE-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1321,7 +1354,7 @@ Test wheather `LIST` contains exactly 1 element.
 
 <a id="x-28-23A-28-2814-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FVARS-22-29-20PACKAGE-29"></a>
 
-#### [package](d44c) `40ants-ci/vars`
+#### [package](48bd) `40ants-ci/vars`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FVARS-3FVariables-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1329,13 +1362,13 @@ Test wheather `LIST` contains exactly 1 element.
 
 <a id="x-2840ANTS-CI-2FVARS-3A-2ACURRENT-SYSTEM-2A-20-28VARIABLE-29-29"></a>
 
-##### [variable](34e5) `40ants-ci/vars:*current-system*` -unbound-
+##### [variable](ee7a) `40ants-ci/vars:*current-system*` -unbound-
 
 When workflow is generated for `ASDF` system, this variable will contain a primary `ASDF` system.
 
 <a id="x-2840ANTS-CI-2FVARS-3A-2AUSE-CACHE-2A-20-28VARIABLE-29-29"></a>
 
-##### [variable](1f22) `40ants-ci/vars:*use-cache*` nil
+##### [variable](7817) `40ants-ci/vars:*use-cache*` nil
 
 Workflow will set this variable when preparing the data or `YAML` generation.
 
@@ -1345,7 +1378,7 @@ Workflow will set this variable when preparing the data or `YAML` generation.
 
 <a id="x-28-23A-28-2818-29-20BASE-CHAR-20-2E-20-2240ANTS-CI-2FWORKFLOW-22-29-20PACKAGE-29"></a>
 
-#### [package](db23) `40ants-ci/workflow`
+#### [package](0797) `40ants-ci/workflow`
 
 <a id="x-2840ANTS-CI-DOCS-2FINDEX-3A-3A-7C-4040ANTS-CI-2FWORKFLOW-3FClasses-SECTION-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
@@ -1357,37 +1390,37 @@ Workflow will set this variable when preparing the data or `YAML` generation.
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3AWORKFLOW-20CLASS-29"></a>
 
-###### [class](188e) `40ants-ci/workflow:workflow` ()
+###### [class](e753) `40ants-ci/workflow:workflow` ()
 
 **Readers**
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3ABY-CRON-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FWORKFLOW-3AWORKFLOW-29-29"></a>
 
-###### [reader](fd7e) `40ants-ci/workflow:by-cron` (workflow) (:by-cron = "0 10 \* \* 1")
+###### [reader](6506) `40ants-ci/workflow:by-cron` (workflow) (:by-cron = "0 10 \* \* 1")
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3ACACHE-P-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FWORKFLOW-3AWORKFLOW-29-29"></a>
 
-###### [reader](464a) `40ants-ci/workflow:cache-p` (workflow) (:cache = t)
+###### [reader](c915) `40ants-ci/workflow:cache-p` (workflow) (:cache = t)
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3AJOBS-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FWORKFLOW-3AWORKFLOW-29-29"></a>
 
-###### [reader](eb3e) `40ants-ci/workflow:jobs` (workflow) (:jobs = nil)
+###### [reader](db0b) `40ants-ci/workflow:jobs` (workflow) (:jobs = nil)
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3ANAME-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FWORKFLOW-3AWORKFLOW-29-29"></a>
 
-###### [reader](fdcd) `40ants-ci/workflow:name` (workflow) (:name)
+###### [reader](d57d) `40ants-ci/workflow:name` (workflow) (:name)
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3AON-PULL-REQUEST-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FWORKFLOW-3AWORKFLOW-29-29"></a>
 
-###### [reader](78bb) `40ants-ci/workflow:on-pull-request` (workflow) (:on-pull-request = t)
+###### [reader](7520) `40ants-ci/workflow:on-pull-request` (workflow) (:on-pull-request = t)
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3AON-PUSH-TO-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FWORKFLOW-3AWORKFLOW-29-29"></a>
 
-###### [reader](28cd) `40ants-ci/workflow:on-push-to` (workflow) (:ON-PUSH-TO = "master")
+###### [reader](2bd7) `40ants-ci/workflow:on-push-to` (workflow) (:ON-PUSH-TO = "master")
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3AWORKFLOW-ENV-20-2840ANTS-DOC-2FLOCATIVES-3AREADER-2040ANTS-CI-2FWORKFLOW-3AWORKFLOW-29-29"></a>
 
-###### [reader](d0cc) `40ants-ci/workflow:workflow-env` (workflow) (:env = nil)
+###### [reader](56db) `40ants-ci/workflow:workflow-env` (workflow) (:env = nil)
 
 An alist of environment variables and their values to be added on workflow level. Values are evaluated in runtime.
 
@@ -1397,7 +1430,7 @@ An alist of environment variables and their values to be added on workflow level
 
 <a id="x-2840ANTS-CI-2FWORKFLOW-3ADEFWORKFLOW-20-2840ANTS-DOC-2FLOCATIVES-3AMACRO-29-29"></a>
 
-##### [macro](c710) `40ants-ci/workflow:defworkflow` name &key on-push-to by-cron on-pull-request cache env jobs
+##### [macro](8fbe) `40ants-ci/workflow:defworkflow` name &key on-push-to by-cron on-pull-request cache env jobs
 
 
 [2100]: https://40ants.com/40ants-critic
@@ -1422,106 +1455,108 @@ An alist of environment variables and their values to be added on workflow level
 [b60c]: https://coveralls.io/
 [e681]: https://github.com/40ants/ci
 [de0b]: https://github.com/40ants/ci/actions
-[3322]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/core.lisp#L1
-[a8e3]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/core.lisp#L9
-[f225]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/github.lisp#L1
-[8b88]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/github.lisp#L16
-[453c]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/github.lisp#L36
-[cf23]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/autotag.lisp#L1
-[e9df]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/autotag.lisp#L23
-[bfb8]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/autotag.lisp#L24
-[44ee]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/autotag.lisp#L29
-[610a]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/autotag.lisp#L34
-[5e20]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/autotag.lisp#L39
-[971b]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/autotag.lisp#L49
-[0f5e]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/critic.lisp#L1
-[575f]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/critic.lisp#L14
-[9ad0]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/critic.lisp#L16
-[e2d4]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/critic.lisp#L19
-[b744]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/critic.lisp#L24
-[d490]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/docs.lisp#L1
-[9dfc]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/docs.lisp#L15
-[20c5]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/docs.lisp#L16
-[267e]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/docs.lisp#L22
-[cf1b]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L1
-[9cab]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L100
-[937c]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L117
-[9b6c]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L122
-[71b9]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L133
-[3591]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L162
-[4359]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L31
-[12d5]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L32
-[179b]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L35
-[7f79]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L38
-[7dee]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L42
-[0675]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L47
-[977e]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L51
-[c4db]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L55
-[7b3f]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/job.lisp#L59
-[c856]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/linter.lisp#L1
-[f702]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/linter.lisp#L16
-[d02c]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/linter.lisp#L17
-[52cc]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/linter.lisp#L22
-[0425]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/linter.lisp#L35
-[bc98]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L1
-[8702]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L30
-[f025]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L31
-[ae94]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L34
-[fc6f]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L37
-[e646]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L40
-[0228]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L44
-[e5e3]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L49
-[3c6b]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L54
-[144a]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L59
-[6a98]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/lisp-job.lisp#L64
-[9ad5]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/run-tests.lisp#L1
-[4ab6]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/run-tests.lisp#L19
-[d3d2]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/run-tests.lisp#L20
-[79b7]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/run-tests.lisp#L23
-[4e17]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/jobs/run-tests.lisp#L29
-[50d0]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/action.lisp#L1
-[4a34]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/action.lisp#L13
-[6673]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/action.lisp#L14
-[a945]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/action.lisp#L16
-[56bb]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/action.lisp#L22
-[d9f7]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/sh.lisp#L1
-[ae00]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/sh.lisp#L17
-[fb4c]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/sh.lisp#L18
-[5684]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/sh.lisp#L20
-[974d]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/sh.lisp#L26
-[fa6d]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/sh.lisp#L42
-[aad9]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/step.lisp#L1
-[bdb3]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/step.lisp#L19
-[581c]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/step.lisp#L20
-[3f7d]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/step.lisp#L23
-[58c2]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/step.lisp#L26
-[404e]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/steps/step.lisp#L31
-[8cda]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L1
-[fc5f]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L154
-[6ac7]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L159
-[1c52]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L169
-[8a90]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L185
-[9ae9]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L197
-[a4f5]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L215
-[9e2d]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L232
-[28d6]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L25
-[3c5f]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L31
-[7b26]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L70
-[70e8]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/utils.lisp#L85
-[d44c]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/vars.lisp#L1
-[1f22]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/vars.lisp#L14
-[34e5]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/vars.lisp#L9
-[db23]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L1
-[c710]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L137
-[188e]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L32
-[fdcd]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L33
-[28cd]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L35
-[78bb]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L38
-[fd7e]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L41
-[464a]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L44
-[d0cc]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L47
-[eb3e]: https://github.com/40ants/ci/blob/23525519a1e2628d0c699db34a777ee4719ea8b1/src/workflow.lisp#L52
+[bd86]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/core.lisp#L1
+[9bb7]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/core.lisp#L9
+[0f57]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/github.lisp#L1
+[caa7]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/github.lisp#L16
+[9b2d]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/github.lisp#L36
+[fc8a]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/autotag.lisp#L1
+[b946]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/autotag.lisp#L23
+[74c9]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/autotag.lisp#L24
+[c369]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/autotag.lisp#L29
+[6d2c]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/autotag.lisp#L34
+[60b5]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/autotag.lisp#L39
+[dab1]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/autotag.lisp#L49
+[2bf0]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/critic.lisp#L1
+[e005]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/critic.lisp#L14
+[2522]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/critic.lisp#L16
+[e1e4]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/critic.lisp#L19
+[9b19]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/critic.lisp#L24
+[c57e]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/docs.lisp#L1
+[e6e4]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/docs.lisp#L15
+[c103]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/docs.lisp#L16
+[3b13]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/docs.lisp#L22
+[050d]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L1
+[1f81]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L100
+[90ef]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L117
+[cf31]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L122
+[f0f8]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L133
+[16bf]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L162
+[384e]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L31
+[44bd]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L32
+[2cbd]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L35
+[e81c]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L38
+[4b10]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L42
+[a00c]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L47
+[2f0a]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L51
+[5e00]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L55
+[a1e6]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/job.lisp#L59
+[492f]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/linter.lisp#L1
+[770b]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/linter.lisp#L16
+[1a4b]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/linter.lisp#L17
+[e258]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/linter.lisp#L22
+[d511]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/linter.lisp#L41
+[255b]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L1
+[4a59]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L30
+[1e42]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L31
+[fab0]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L34
+[3dd2]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L37
+[5578]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L40
+[088f]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L44
+[96b7]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L49
+[0261]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L54
+[0064]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L59
+[27f7]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/lisp-job.lisp#L64
+[82ae]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/run-tests.lisp#L1
+[e3cc]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/run-tests.lisp#L19
+[90af]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/run-tests.lisp#L20
+[d338]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/run-tests.lisp#L23
+[10e8]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/jobs/run-tests.lisp#L29
+[e428]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/action.lisp#L1
+[e8c9]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/action.lisp#L13
+[e479]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/action.lisp#L14
+[1fc7]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/action.lisp#L16
+[f821]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/action.lisp#L22
+[c97f]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/sh.lisp#L1
+[f6b5]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/sh.lisp#L17
+[aeee]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/sh.lisp#L18
+[5db4]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/sh.lisp#L20
+[9ea1]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/sh.lisp#L26
+[f79d]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/sh.lisp#L42
+[0be7]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/step.lisp#L1
+[9542]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/step.lisp#L17
+[1937]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/step.lisp#L18
+[b024]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/step.lisp#L21
+[e22c]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/step.lisp#L24
+[9046]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/steps/step.lisp#L29
+[aa47]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L1
+[4485]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L154
+[077c]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L159
+[39f6]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L169
+[64a2]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L185
+[bd97]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L197
+[2cc2]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L215
+[6f51]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L232
+[3e39]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L25
+[6315]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L31
+[c1aa]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L70
+[fc73]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/utils.lisp#L85
+[48bd]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/vars.lisp#L1
+[7817]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/vars.lisp#L14
+[ee7a]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/vars.lisp#L9
+[0797]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L1
+[8fbe]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L136
+[e753]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L31
+[d57d]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L32
+[2bd7]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L34
+[7520]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L37
+[6506]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L40
+[c915]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L43
+[56db]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L46
+[db0b]: https://github.com/40ants/ci/blob/5752d295bba6d18d2864b77e952090b159d4f192/src/workflow.lisp#L51
 [2f94]: https://github.com/cxxxr/sblint
+[6975]: https://github.com/fukamachi/mallet
+[a552]: https://github.com/fukamachi/qlot/pull/433/changes
 [1cec]: https://github.com/quicklisp/quicklisp-projects/blob/ee133271c81caf5d8bbf8cef3054544ff47b64c6/projects/alexa/source.txt
 [8236]: https://quickdocs.org/alexandria
 [c41d]: https://quickdocs.org/serapeum
