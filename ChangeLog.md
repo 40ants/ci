@@ -13,6 +13,8 @@
 * The `linter` job accepts `:mallet t` to install and run Mallet 0.10.1
   alongside [`SBLint`][2f94]. Mallet scans the repository root by default.
   Use `:mallet-paths` to limit the scan to specific files and directories.
+  Mallet reads `.mallet.lisp` from the repository root and honors local
+  suppressions declared in the source files.
 * The 40ants-ci workflow now runs Mallet on the repository.
 
 <a id="x-2840ANTS-CI-DOCS-2FCHANGELOG-3A-3A-7C0-2E18-2E0-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
