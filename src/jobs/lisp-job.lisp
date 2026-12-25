@@ -87,7 +87,7 @@
 (defmethod 40ants-ci/jobs/job:make-matrix ((job lisp-job))
   (append
    (call-next-method)
-   
+
    (when (length< 1 (quicklisp job))
      `(("quicklisp" . ,(quicklisp job))))
    (when (length< 1 (lisp job))

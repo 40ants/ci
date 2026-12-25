@@ -23,7 +23,13 @@
                   :initform nil
                   :type boolean
                   :documentation "Linter will check for missing or unused imports of package-inferred systems."
-                  :reader check-imports)))
+                  :reader check-imports)
+   (mallet :initarg :mallet
+           :initform nil
+           :type boolean)
+   (mallet-paths :initarg :mallet-paths
+                 :initform nil
+                 :type list)))
 
 
 (defmethod asdf-systems :around ((job linter))
@@ -36,6 +42,8 @@
                &key
                asdf-systems
                check-imports
+               mallet
+               mallet-paths
                ;; Settings from base JOB class
                os
                permissions
@@ -56,13 +64,17 @@
   "Creates a job which will run SBLint for given ASDF systems.
 
    If no ASD files given, it will use all ASD files from
-   the current ASDF system."
-  (declare (ignore check-imports os permissions exclude env
-                   steps steps-before steps-after permissions
+   the current ASDF system.
+
+   Set MALLET to T to install and run Mallet as an additional check.
+   MALLET-PATHS is a list of path strings relative to the repository root.
+   When the list is empty, Mallet scans the repository root."
+  (declare (ignore check-imports mallet mallet-paths os permissions exclude env
+                   steps steps-before steps-after
                    roswell-version asdf-version qlot-version
                    quicklisp lisp qlfile dynamic-space-size
                    checkout-submodules))
-  
+
   (apply #'make-instance
          'linter
          :asdf-system (first asdf-systems)
@@ -92,4 +104,20 @@
         (format nil "qlot exec 40ants-linter --system \"~{~A~^, ~}\"~:[~; --imports~]"
                 (or (asdf-systems job)
                     (list (asdf-system job)))
-                (check-imports job))))))
+                (check-imports job))))
+   (with-slots (mallet mallet-paths) job
+     (when mallet
+       (list
+        (sh "Install Mallet"
+            "installer=\"$RUNNER_TEMP/install-mallet.sh\"
+curl -fsSL \"https://raw.githubusercontent.com/fukamachi/mallet/$MALLET_VERSION/scripts/install.sh\" -o \"$installer\"
+MALLET_INSTALL_DIR=\"$HOME/.local/bin\" sh \"$installer\"
+printf '%s\\n' \"$HOME/.local/bin\" >> \"$GITHUB_PATH\""
+            :env '(("MALLET_VERSION" . "0.10.1")))
+        (sh "Run Mallet"
+            (uiop:escape-sh-command
+             (cons "mallet"
+                   (loop for path in (or mallet-paths '("."))
+                         collect (if (uiop:string-prefix-p "-" path)
+                                     (concatenate 'string "./" path)
+                                     path))))))))))

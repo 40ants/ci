@@ -82,11 +82,11 @@
             (string-downcase
              (class-name (class-of job)))))
 
-    
+
     (setf (getf initargs :steps)
           (mapcar #'ensure-step
                   (getf initargs :steps)))
-    
+
     (apply #'call-next-method
            job
            initargs)))
@@ -100,7 +100,7 @@
 (defgeneric steps (job)
   (:method ((job job))
     (explicit-steps job))
-  
+
   (:method :around ((job job))
     (append
      (steps-before job)
@@ -135,7 +135,7 @@
     (append
      (when (job-env job)
        (job-env job))
-     
+
      (cond
        ((length< 1 (os job))
         `(("OS" . "${{ matrix.os }}")))
@@ -170,7 +170,7 @@
 
 
 (defmethod 40ants-ci/github:prepare-data ((job job))
-  (append 
+  (append
    (when (use-matrix-p job)
      `(("strategy" . (("fail-fast" . :false)
                       ("matrix" . ,(make-matrix job))))))

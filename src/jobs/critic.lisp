@@ -30,7 +30,7 @@
    You may also provide ASDF-VERSION argument. It should be
    a string. By default, the latest ASDF version will be used."
   (check-type asdf-version (or null string))
-  
+
   (let ((asdf-systems (uiop:ensure-list asdf-systems)))
     (make-instance 'critic
                    :asdf-system (first asdf-systems)
